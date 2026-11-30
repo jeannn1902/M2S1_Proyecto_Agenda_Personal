@@ -56,10 +56,31 @@
                     name="correo_contacto" 
                     placeholder="Correo Electrónico (opcional)">
 
-                <input 
-                    type="text" 
-                    name="relacion" 
-                    placeholder="Parentesco (ej. Familiar, Amigo, Trabajo)">
+                <label for="relacion">Parentesco (opcional)</label>
+
+                <select name="relacion" id="relacion">
+                    <option value="">Selecciona un parentesco</option>
+                    <option value="Amigo/a">Amigo/a</option>
+                    <option value="Familia">Familia</option>
+                    <option value="Hermano/a">Hermano/a</option>
+                    <option value="Trabajo">Trabajo</option>
+                    <option value="Otro">Otro</option>
+                </select>
+
+                <button type="button" id="boton-nueva-relacion">
+                    + Añadir nuevo parentesco
+                </button>
+
+                <div id="contenedor-relacion-personalizada" hidden>
+                    <label for="relacion-personalizada">Nuevo parentesco</label>
+
+                    <input
+                        type="text"
+                        id="relacion-personalizada"
+                        name="relacion"
+                        placeholder="Ej. Compañero de escuela"
+                        disabled>
+                </div>
 
                 <button type="submit">Guardar Contacto</button>
             </form>
@@ -116,6 +137,31 @@
             </ul>
         </section>
     </div>
-</body>
 
+    <script>
+        const selectorRelacion = document.getElementById("relacion");
+        const botonNuevaRelacion = document.getElementById("boton-nueva-relacion");
+        const contenedorRelacion = document.getElementById("contenedor-relacion-personalizada");
+        const inputRelacionPersonalizada = document.getElementById("relacion-personalizada");
+
+        botonNuevaRelacion.addEventListener("click", function() {
+            const modoPersonalizado = !contenedorRelacion.hidden;
+
+            contenedorRelacion.hidden = modoPersonalizado;
+            selectorRelacion.disabled = !modoPersonalizado;
+            inputRelacionPersonalizada.disabled = modoPersonalizado;
+
+            botonNuevaRelacion.textContent = modoPersonalizado
+                ? "+ Añadir nuevo parentesco"
+                : "Volver a opciones predeterminadas";
+
+            if (!modoPersonalizado) {
+                inputRelacionPersonalizada.focus();
+            } else {
+                inputRelacionPersonalizada.value = "";
+                selectorRelacion.focus();
+            }
+        });
+    </script>
+</body>
 </html>

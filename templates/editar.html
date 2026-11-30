@@ -46,16 +46,57 @@
                 name="correo_contacto"
                 value="{{ contacto[3] if contacto[3] else '' }}">
 
-            <label>Parentesco / Relación:</label>
-            <input 
-                type="text"
-                name="relacion"
-                value="{{ contacto[4] if contacto[4] else '' }}">
+            <button type="button" id="boton-nueva-relacion">
+                {% if relacion_personalizada %}
+                    Volver a opciones predeterminadas
+                {% else %}
+                    + Añadir nuevo parentesco
+                {% endif %}
+            </button>
+
+            <div id="contenedor-relacion-personalizada">
+                {% if not relacion_personalizada %}hidden{% endif %}
+
+                <label for="relacion-personalizada">Nuevo parentesco</label>
+
+                <input
+                    type="text"
+                    id="relacion-personalizada"
+                    name="relacion"
+                    value="{{ relacion_actual if relacion_personalizada else '' }}"
+                    placeholder="Ej. Compañero de la escuela"
+                    {% if not relacion_personalizada %}disabled{% endif %}>
+            </div>
             
             <button type="submit">Actualizar Contacto</button>
         </form>
     </div>
+
+    <script>
+        const selectorRelacion = document.getElementById("relacion");
+        const botonNuevaRelacion = document.getElementById("boton-nueva-relacion");
+        const contenedorRelacion = document.getElementById("contenedor-relacion-personalizada");
+        const inputRelacionPersonalizada = document.getElementById("relacion-personalizada");
+
+        botonNuevaRelacion.addEventListener("click", function () {
+            const modoPersonalizado = !contenedorRelacion.hidden;
+
+            contenedorRelacion.hidden = modoPersonalizado;
+            selectorRelacion.disabled = !modoPersonalizado;
+            inputRelacionPersonalizada.disabled = modoPersonalizado;
+
+            botonNuevaRelacion.textContent = modoPersonalizado
+                ? "+ Añadir nuevo parentesco"
+                : "Volver a opciones predeterminadas";
+
+            if (!modoPersonalizado) {
+                inputRelacionPersonalizada.focus();
+            } else {
+                inputRelacionPersonalizada.value = "";
+                selectorRelacion.focus();
+            }
+        });
+    </script>
     
 </body>
-
 </html>
