@@ -119,6 +119,36 @@ button:active {
     margin: 20px auto;
 }
 
+/* Ajustes exclusivos de la vista de agenda */
+body.pagina-agenda {
+    display: block;
+    min-height: 100vh;
+    padding: 20px 0;
+    box-sizing: border-box;
+}
+
+/* Distribución principal de la agenda */
+body.pagina-agenda .contenedor-agenda { 
+    width: 94%;
+    max-width: 1000px;
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+    gap: 30px;
+    align-items: start;
+}
+
+/* Encabezado de la agenda */
+body.pagina-agenda .encabezado-agenda {
+    grid-column: 1 / -1;
+}
+
+/* Secciones principales */
+body.pagina-agenda .seccion-formulario,
+body.pagina-agenda .seccion-lista {
+    min-width: 0;
+}
+
 .encabezado-agenda {
     display: flex;
     justify-content: space-between;
@@ -169,6 +199,47 @@ button:active {
     margin-top: 0;
 }
 
+/* Ajustes de secciones en la agenda de dos columnas */
+body.pagina-agenda .seccion-formulario {
+    border-bottom: none;
+    padding-bottom: 0;
+    margin-bottom: 0;
+}
+
+/* Selector de parentesco */
+body.pagina-agenda select {
+    width: 100%;
+    padding: 11px 40px 11px 12px;
+    margin: 8px 0;
+    box-sizing: border-box;
+    border: 1px solid var(--borde-sutil);
+    border-radius: 7px;
+    background-color: var(--bg-principal);
+    color: var(--texto-principal);
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+
+    /* Control personalizado de la flecha */
+    appearance: none;
+    -webkit-appearance: none;
+
+    background-image: 
+        linear-gradient(45deg, transparent 50%, var(--texto-principal) 50%),
+        linear-gradient(135deg, var(--texto-principal) 50%, transparent 50%);
+    background-position: 
+        calc(100% - 17px) center,
+        calc(100% - 12px) center;
+        background-size: 5px 5px;
+        background-repeat: no-repeat;
+}
+
+body.pagina-agenda select:focus {
+    outline: none;
+    border-color: var(--acento-hover);
+    box-shadow: 0 0 0 3px var(--acento-suave);
+}
+
 /* Alertas de sistema */
 .alerta-error,
 .alerta-exito {
@@ -200,6 +271,26 @@ button:active {
     margin: 0;
 }
 
+/* Mejoras visuales del buscador */
+body.pagina-agenda .form-buscador input {
+    padding: 12px 14px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 14px;
+    transition: var(--transicion);
+}
+
+body.pagina-agenda .form-buscador input:focus {
+    border-color: var(--acento-hover);
+    box-shadow: 0 0 0 3px var(--acento-suave);
+}
+
+body.pagina-agenda .boton-buscar {
+    border-radius: 8px;
+    padding: 0 20px;
+    transition: var(--transicion);
+}
+
 .boton-buscar {
     width: auto;
     padding: 0 15px;
@@ -224,13 +315,21 @@ button:active {
 
 .tarjeta-contacto {
     background-color: var(--bg-principal);
-    padding: 15px;
-    border-radius: 8px;
-    margin-bottom: 12px;
+    padding: 18px;
+    border-radius: 10px;
+    margin-bottom: 14px;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 16px;
     border: 1px solid var(--borde-sutil);
+    transition: var(--transicion);
+}
+
+.tarjeta-contacto:hover {
+    border-color: var(--acento-primario);
+    box-shadow: var(--sombra-violeta);
+    transform: translateY(-2px);
 }
 
 .info-contacto h4 {
@@ -245,53 +344,72 @@ button:active {
 }
 
 .etiqueta-relacion {
-    background-color: var(--borde-sutil);
-    color: var(--acento-primario);
+    display: inline-block;
+    background-color: var(--acento-suave);
+    color: var(--acento-hover);
+    border: 1px solid rgba(184, 108, 255, 0.25);
     font-size: 12px;
-    padding: 2px 8px;
-    border-radius: 12px;
+    padding: 3px 10px;
+    border-radius: 20px;
     margin-left: 8px;
-    font-weight: normal;
+    font-weight: 500;
+    vertical-align: middle;
+}
+
+.info-contacto {
+    flex: 1;
+    min-width: 0;
 }
 
 .acciones-contacto {
     display: flex;
+    align-items: center;
     gap: 8px;
+    flex-shrink: 0;
 }
 
 .boton-editar,
 .boton-eliminar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     text-decoration: none;
+    font-family: inherit;
     font-size: 13px;
     font-weight: bold;
-    padding: 5px 10px;
-    border-radius: 5px;
-    transition: all 0.2s ease;
+    padding: 7px 12px;
+    border-radius: 7px;
+    transition: var(--transicion);
 }
 
+/* Botón Editar */
 .boton-editar {
-    color: var(--acento-primario);
+    color: var(--acento-hover);
     border: 1px solid var(--acento-primario);
+    background-color: transparent;
 }
 
 .boton-editar:hover {
     background-color: var(--acento-primario);
-    color: var(--texto-oscuro);
-} 
+    color: var(--texto-principal);
+    box-shadow: var(--sombra-violeta);
+    transform: translateY(-1px);
+}
 
+/* Botón Eliminar */
 .boton-eliminar {
-    background-color: transparent;
     color: var(--peligro);
     border: 1px solid var(--peligro);
+    background-color: transparent;
     width: auto;
     margin-top: 0;
-    font-family: inherit;
     cursor: pointer;
 }
 
 .boton-eliminar:hover {
     background-color: var(--peligro);
     color: var(--texto-oscuro);
+    transform: translateY(-1px);
 }
 
 .sin-contactos {
@@ -675,6 +793,17 @@ body.pagina-inicio {
 
 /* ================================================ RESPONSIVE (Landing Page) ================================================ */
 
+@media (max-width: 850px) {
+    body.pagina-agenda .contenedor-agenda {
+        grid-template-columns: 1fr;
+    }
+
+    body.pagina-agenda .encabezado-agenda {
+        grid-column: auto;
+    }
+}
+
+
 @media (max-width: 768px) {
 
     body.pagina-inicio {
@@ -709,6 +838,21 @@ body.pagina-inicio {
 @media (max-width: 480px) {
     .contenedor-auth {
         padding: 28px 22px;
+    }
+}
+
+
+/* Responsive: tarjetas de contactos */
+@media (max-width: 480px) {
+    .tarjeta-contacto {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 14px;
+    }
+
+    .acciones-contacto {
+        justify-content: flex-start;
+        flex-wrap: wrap;
     }
 }
 
