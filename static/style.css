@@ -163,6 +163,15 @@ body.pagina-agenda .seccion-lista {
     margin: 0;
 }
 
+body.pagina-agenda .encabezado-agenda {
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+body.pagina-agenda .encabezado-agenda h1 {
+    line-height: 1.2;
+}
+
 .boton-cerrar {
     width: auto;
     padding: 0;
@@ -251,12 +260,26 @@ body.pagina-agenda select:focus {
     font-size: 14px;
 }
 
-.alerta-error {
-    background-color: var(--peligro);
+body.pagina-agenda .alerta-error,
+body.pagina-agenda .alerta-exito {
+    padding: 12px 15px;
+    border-radius: 8px;
+    margin-bottom: 16px;
+    font-size: 14px;
+    line-height: 1.45;
+    border: 1px solid transparent;
 }
 
-.alerta-exito {
+body.pagina-agenda .alerta-error {
+    color: var(--texto-oscuro);
+    background-color: var(--peligro);
+    border-color: rgba(251, 113, 133, 0.35);
+}
+
+body.pagina-agenda .alerta-exito {
+    color: var(--texto-oscuro);
     background-color: var(--exito);
+    border-color: rgba(74, 222, 128, 0.35);
 }
 
 /* Formulario de búsqueda */
@@ -298,12 +321,21 @@ body.pagina-agenda .boton-buscar {
     white-space: nowrap;
 }
 
-.boton-limpiar {
+body.pagina-agenda .boton-limpiar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 10px;
+    border-radius: 7px;
     color: var(--texto-secundario);
     text-decoration: none;
-    align-self: center;
     font-size: 13px;
-    padding-left: 5px;
+    transition: var(--transicion);
+}
+
+body.pagina-agenda .boton-limpiar:hover {
+    color: var(--acento-hover);
+    background-color: var(--acento-suave);
 }
 
 /* ========================================================= LISTA DE CONTACTOS =========================================== */
@@ -414,8 +446,14 @@ body.pagina-agenda .boton-buscar {
 
 .sin-contactos {
     color: var(--texto-secundario);
-    font-style: italic;
+    font-style: normal;
     text-align: center;
+    padding: 24px 16px;
+    margin: 16px 0;
+    background-color: var(--bg-principal);
+    border: 1px dashed var(--borde-sutil);
+    border-radius: 10px;
+    line-height: 1.5;
 }
 
 /* ================================================ EDICIÓN ================================================ */
