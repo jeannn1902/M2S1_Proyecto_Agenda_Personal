@@ -30,21 +30,40 @@
             <input
                 type="text"
                 name="nombre_contacto"
-                value="{{ contacto[1] }}"
+                value="{{ request.form.get('nombre_contacto', contacto[1]) }}"
                 required>
 
             <label>Teléfono:</label>
             <input
                 type="tel"
                 name="telefono"
-                value="{{ contacto[2] }}"
+                value="{{ request.form.get('telefono', contacto[2]) }}"
                 required>
 
             <label>Correo Electrónico:</label>
             <input
                 type="email"
                 name="correo_contacto"
-                value="{{ contacto[3] if contacto[3] else '' }}">
+                value="{{ request.form.get('correo_contacto', contacto[3] or '') }}">
+
+
+            {% set opciones_relacion = ['Amigo/a', 'Familia', 'Hermano/a', 'Trabajo', 'Otro'] %}
+            {% set relacion_actual = request.form.get('relacion', contacto[4] or '') %}
+            {% set relacion_personalizada = relacion_actual not in opciones_relacion and relacion_actual != '' %}
+
+            <label for="relacion">Parentesco:</label>
+
+            <select
+                name="relacion"    
+                id="relacion"
+                {% if relacion_personalizada %}disabled{% endif %}>
+                <option value="">Selecciona un parentesco</option>
+                {% for opcion in opciones_relacion %}
+                    <option value="{{ opcion }}" {% if relacion_actual == opcion %}selected{% endif %}>
+                        {{ opcion }}
+                    </option>
+                {% endfor %}
+            </select>
 
             <button type="button" id="boton-nueva-relacion">
                 {% if relacion_personalizada %}
@@ -54,8 +73,9 @@
                 {% endif %}
             </button>
 
-            <div id="contenedor-relacion-personalizada">
-                {% if not relacion_personalizada %}hidden{% endif %}
+            <div 
+                id="contenedor-relacion-personalizada">
+                {% if not relacion_personalizada %}hidden{% endif %}>
 
                 <label for="relacion-personalizada">Nuevo parentesco</label>
 
